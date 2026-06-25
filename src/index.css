@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-xl
+           shadow-md hover:shadow-lg transition-all duration-200 active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 text-primary-600 font-semibold py-3 px-6 rounded-xl
+           border-2 border-primary-300 hover:border-primary-500 shadow-sm
+           transition-all duration-200 active:scale-95;
+  }
+  .btn-success {
+    @apply bg-success hover:bg-emerald-600 text-white font-semibold py-3 px-6 rounded-xl
+           shadow-md transition-all duration-200 active:scale-95;
+  }
+  .btn-danger {
+    @apply bg-danger hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-xl
+           shadow-md transition-all duration-200 active:scale-95;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-md p-6 border border-gray-100
+           hover:shadow-lg transition-shadow duration-200;
+  }
+  .input-primary {
+    @apply w-full px-4 py-3 text-lg border-2 border-gray-200 rounded-xl
+           focus:border-primary-400 focus:ring-4 focus:ring-primary-100
+           outline-none transition-all duration-200;
+  }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
