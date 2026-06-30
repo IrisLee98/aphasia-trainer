@@ -45,6 +45,88 @@ export default function SettingsPage() {
     <div className="animate-fade-in max-w-2xl mx-auto space-y-6">
       <h2 className="text-2xl font-bold text-gray-800">⚙️ 设置</h2>
 
+      {/* User profile */}
+      <div className="card">
+        <h3 className="font-semibold text-gray-700 mb-4">👤 用户档案</h3>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-gray-700">昵称</p>
+              <p className="text-sm text-gray-400">用于区分不同使用者</p>
+            </div>
+            <input
+              type="text"
+              value={settings.nickname}
+              onChange={e => updateSettings({ nickname: e.target.value })}
+              placeholder="输入你的名字"
+              className="input-primary w-40 text-center"
+            />
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-gray-700">年龄段</p>
+              <p className="text-sm text-gray-400">匹配适合的训练内容</p>
+            </div>
+            <select
+              value={settings.ageGroup}
+              onChange={e => updateSettings({ ageGroup: e.target.value as 'child' | 'adult' | 'elderly' })}
+              className="input-primary w-32 text-center"
+            >
+              <option value="child">🧒 儿童</option>
+              <option value="adult">🧑 成人</option>
+              <option value="elderly">👴 老年</option>
+            </select>
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-gray-700">每日训练目标</p>
+              <p className="text-sm text-gray-400">每天计划练习的题目数</p>
+            </div>
+            <select
+              value={settings.dailyTarget}
+              onChange={e => updateSettings({ dailyTarget: Number(e.target.value) })}
+              className="input-primary w-32 text-center"
+            >
+              {[10, 15, 20, 30, 50].map(n => (
+                <option key={n} value={n}>{n} 题/天</option>
+              ))}
+            </select>
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-gray-700">显示拼音</p>
+              <p className="text-sm text-gray-400">在物品名称旁显示拼音</p>
+            </div>
+            <button
+              onClick={() => updateSettings({ showPinyin: !settings.showPinyin })}
+              className={`w-14 h-7 rounded-full transition-colors duration-200 ${
+                settings.showPinyin ? 'bg-primary-500' : 'bg-gray-300'
+              } relative`}
+            >
+              <div className={`w-5 h-5 bg-white rounded-full absolute top-1 transition-transform duration-200 shadow ${
+                settings.showPinyin ? 'translate-x-8' : 'translate-x-1'
+              }`} />
+            </button>
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-gray-700">训练难度</p>
+              <p className="text-sm text-gray-400">筛选适合当前水平的题目</p>
+            </div>
+            <select
+              value={settings.difficultyLevel}
+              onChange={e => updateSettings({ difficultyLevel: e.target.value as 'easy' | 'medium' | 'hard' | 'all' })}
+              className="input-primary w-32 text-center"
+            >
+              <option value="all">全部</option>
+              <option value="easy">⭐ 简单</option>
+              <option value="medium">⭐⭐ 中等</option>
+              <option value="hard">⭐⭐⭐ 困难</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       {/* Training settings */}
       <div className="card">
         <h3 className="font-semibold text-gray-700 mb-4">🎯 训练设置</h3>

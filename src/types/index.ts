@@ -90,8 +90,7 @@ export type TrainingMode =
   | 'picture-naming'
   | 'word-match'
   | 'category-sort'
-  | 'scene-identify'
-  | 'scene-describe'
+  | 'scene'
   | 'dialog'
   | 'sentence-order'
   | 'sentence-expand'
@@ -101,8 +100,7 @@ export const TRAINING_MODE_LABELS: Record<TrainingMode, string> = {
   'picture-naming': '图片命名',
   'word-match': '图文匹配',
   'category-sort': '分类排序',
-  'scene-identify': '场景指认',
-  'scene-describe': '场景描述',
+  'scene': '场景训练',
   'dialog': '对话训练',
   'sentence-order': '语序排列',
   'sentence-expand': '句子扩展',
@@ -112,12 +110,25 @@ export const TRAINING_MODE_LABELS: Record<TrainingMode, string> = {
 // ========== 训练记录 ==========
 export interface TrainingRecord {
   id?: number;
-  itemId: string;
+  itemId?: string;
   date: string;           // YYYY-MM-DD
   correct: boolean;
   responseTime: number;   // 毫秒
-  cuesUsed: number;       // 0-3
+  cuesUsed: number;       // 提示使用次数
   mode: TrainingMode;
+  // Optional fields for different modes
+  sceneId?: string;
+  cardId?: string;
+  dialogId?: string;
+  sentenceId?: string;
+  problemId?: string;
+  pickedCategory?: Category;
+  keywordsMatched?: string[];
+  textContent?: string;
+  selfScore?: number;
+  roundsCompleted?: number;
+  attempts?: number;
+  problemType?: string;
 }
 
 // ========== 复习调度 ==========
@@ -125,6 +136,7 @@ export type ReviewStatus = 'learning' | 'reviewing' | 'mastered';
 
 export interface ReviewSchedule {
   itemId: string;
+  contentType: 'item' | 'scene' | 'dialog' | 'sentence' | 'math';
   nextReviewDate: string;
   interval: number;
   consecutiveCorrect: number;
@@ -160,10 +172,18 @@ export interface DailyStats {
 // ========== 用户设置 ==========
 export interface UserSettings {
   key?: string;              // Dexie primary key
+  // User profile
+  nickname: string;
+  ageGroup: 'child' | 'adult' | 'elderly';
+  difficultyLevel: 'easy' | 'medium' | 'hard' | 'all';
+  trainingGoals: string[];
+  dailyTarget: number;
+  showPinyin: boolean;
+  // Training preferences
   ttsEnabled: boolean;
   ttsRate: number;          // 0.5 - 2.0
   autoAdvance: boolean;     // 答对自动下一题
   maxCuesPerItem: number;   // 每题最多提示次数
   itemsPerSession: number;  // 每次训练题目数
-  difficulty: 1 | 2 | 3 | 0; // 0 = 全部
+  difficulty: 1 | 2 | 3 | 0; // 0 = 全部 (legacy, kept for compatibility)
 }

@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react';
 import type { SentenceExpandItem } from '../../data/sentences';
 import { sentenceExpands } from '../../data/sentences';
+import { saveRecord, saveSchedule, getScheduleByItem } from '../../utils/storage';
+import { getTodayStr, createSchedule } from '../../utils/spaced-repetition';
 import ProgressBar from '../ui/ProgressBar';
 import SpeechButton from '../cues/SpeechButton';
 
@@ -32,7 +34,7 @@ export default function SentenceExpand() {
     setShowFeedback(false);
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!currentItem || !userInput.trim()) return;
 
     // Check which keywords are present
@@ -55,6 +57,23 @@ export default function SentenceExpand() {
 
     setKeywordMatch({ matched, missed });
     if (passed) setScore(s => s + 1);
+    setShowFeedback(true);
+    // Save record + schedule
+    const sid = `sent-expand:${currentItem.id}`;
+    const existing = await getScheduleByItem(sid);
+    const schedule = createSchedule(sid, passed, existing, 'sentence');
+    await saveSchedule(schedule);
+    await saveRecord({
+      date: getTodayStr(),
+      mode: 'sentence-expand',
+      correct: passed,
+      responseTime: 0,
+      cuesUsed: 0,
+      sentenceId: currentItem.id,
+      keywordsMatched: matched,
+      textContent: answer,
+      selfScore: passed ? 1 : 0,
+    });
   };
 
   const handleNext = () => {

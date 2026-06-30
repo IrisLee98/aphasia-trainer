@@ -30,18 +30,11 @@ export default function Dashboard() {
       color: 'from-green-500 to-green-600',
     },
     {
-      path: '/training/scene-identify',
-      title: '场景指认',
-      icon: '🔍',
-      desc: '在场景中找出物品',
-      color: 'from-orange-500 to-orange-600',
-    },
-    {
-      path: '/training/scene-describe',
-      title: '场景描述',
-      icon: '📝',
-      desc: '描述你看到的场景',
-      color: 'from-pink-500 to-pink-600',
+      path: '/training/scene',
+      title: '场景训练',
+      icon: '🖼️',
+      desc: '指认物品 + 描述场景',
+      color: 'from-orange-500 to-pink-600',
     },
     {
       path: '/training/dialog',

@@ -1,4 +1,16 @@
-import type { Category } from '../types';
+import type { Category, Item } from '../types';
+
+/** Derive 6-level hint info from an Item's existing cues + name + description */
+export function getHintInfo(item: Item) {
+  return {
+    category: item.cues.semantic,
+    usage: item.description.replace(/^.+：/, '') || item.description,
+    firstChar: item.cues.phonemic,
+    pinyinInitial: item.cues.phonemic,
+    fullPinyin: item.name,
+    answer: item.name,
+  };
+}
 
 // Color palette for each category
 const CATEGORY_COLORS: Record<Category, { bg: string; accent: string }> = {

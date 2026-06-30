@@ -4,8 +4,7 @@ import Dashboard from './components/home/Dashboard';
 import PictureNaming from './components/training/PictureNaming';
 import WordMatch from './components/training/WordMatch';
 import CategorySort from './components/training/CategorySort';
-import SceneIdentify from './components/training/SceneIdentify';
-import SceneDescribe from './components/training/SceneDescribe';
+import SceneTraining from './components/training/SceneTraining';
 import DialogTraining from './components/training/DialogTraining';
 import SentenceOrder from './components/training/SentenceOrder';
 import SentenceExpand from './components/training/SentenceExpand';
@@ -26,8 +25,7 @@ export default function App() {
         <Route path="/training/picture-naming" element={<PictureNaming />} />
         <Route path="/training/word-match" element={<WordMatch />} />
         <Route path="/training/category-sort" element={<CategorySort />} />
-        <Route path="/training/scene-identify" element={<SceneIdentify />} />
-        <Route path="/training/scene-describe" element={<SceneDescribe />} />
+        <Route path="/training/scene" element={<SceneTraining />} />
         <Route path="/training/dialog" element={<DialogTraining />} />
         <Route path="/training/sentence-order" element={<SentenceOrder />} />
         <Route path="/training/sentence-expand" element={<SentenceExpand />} />
@@ -51,8 +49,7 @@ function TrainingMenu() {
     { path: '/training/picture-naming', title: '图片命名', icon: '🖼️', desc: '看图片说出物品名称', tags: ['基础', '命名'] },
     { path: '/training/word-match', title: '图文匹配', icon: '🔤', desc: '根据词语选择正确的图片', tags: ['基础', '匹配'] },
     { path: '/training/category-sort', title: '分类排序', icon: '📦', desc: '将物品放入正确的类别中', tags: ['进阶', '分类'] },
-    { path: '/training/scene-identify', title: '场景指认', icon: '🔍', desc: '在真实场景中找出物品和人物', tags: ['进阶', '场景'] },
-    { path: '/training/scene-describe', title: '场景描述', icon: '📝', desc: '用完整的句子描述你看到的场景', tags: ['高级', '表达'] },
+    { path: '/training/scene', title: '场景训练', icon: '🖼️', desc: '先指认场景中的物品和动作，再用句子描述整个场景', tags: ['进阶', '场景', '表达'] },
     { path: '/training/dialog', title: '对话训练', icon: '💬', desc: '在日常生活场景中练习灵活对话', tags: ['高级', '交流'] },
     { path: '/training/sentence-order', title: '语序排列', icon: '📝', desc: '将打乱的词语排列成正确语序的句子', tags: ['语法', '排序'] },
     { path: '/training/sentence-expand', title: '句子扩展', icon: '✍️', desc: '把简单句子扩展成丰富的复杂句', tags: ['语法', '表达'] },

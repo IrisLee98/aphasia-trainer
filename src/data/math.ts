@@ -201,6 +201,22 @@ export const wordProblems: WordProblem[] = [
   { id: 'w58', question: '鸡兔同笼，共有35个头，94只脚。鸡有多少只？', answer: 23, unit: '只', difficulty: 3, hint: '假设全是兔：35×4=140，多46只脚，每换一只鸡少2只脚，需换23只' },
   { id: 'w59', question: '一杯盐水含盐率为15%，重200克。要使含盐率变为10%，需要加水多少克？', answer: 100, unit: '克', difficulty: 3, hint: '盐=30克不变，30÷10%=300，加100克水' },
   { id: 'w60', question: '有一批零件，甲单独做12小时完成，乙单独做8小时完成。两人合作2小时后，剩下的由甲单独完成，还需要几小时？', answer: 7, unit: '小时', difficulty: 3, hint: '合作2小时完成(1/12+1/8)×2=5/12，剩7/12，甲需7小时' },
+  // === 桌面练习题新增 ===
+  { id: 'w61', question: '20元钱可以买4个笔记本，每个笔记本多少钱？', answer: 5, unit: '元', difficulty: 1 },
+  { id: 'w62', question: '小白兔有6只，小灰兔的数量是小白兔的3倍，小灰兔有几只？', answer: 18, unit: '只', difficulty: 1 },
+  { id: 'w63', question: '4棵杨树苗36元，3棵松树苗21元，哪种树苗每棵的价钱贵一些？一棵杨树苗多少钱？', answer: 9, unit: '元', difficulty: 2, hint: '杨树36÷4=9元/棵，松树21÷3=7元/棵' },
+  { id: 'w64', question: '张大伯家养了9只鸭，养鸡的只数是鸭的2倍，张大伯家养鸡和鸭一共多少只？', answer: 27, unit: '只', difficulty: 1 },
+  { id: 'w65', question: '青菜1元1斤，菠菜3元1斤，猪肉12元1斤，刘大妈买了5斤青菜、2斤菠菜和1斤猪肉，一共花了多少钱？', answer: 23, unit: '元', difficulty: 2, hint: '5×1+2×3+12=5+6+12=23' },
+  { id: 'w66', question: '李大伯家养了8只鹅，养鸭的只数是鹅的一半，李大伯家养鹅和鸭一共多少只？', answer: 12, unit: '只', difficulty: 1 },
+  { id: 'w67', question: '超市苹果3个15元，小李买了1个苹果和2个香蕉付了9元，请问1个香蕉多少钱？', answer: 2, unit: '元', difficulty: 2, hint: '苹果5元/个，2个香蕉4元，每个2元' },
+  { id: 'w68', question: '酸奶1瓶5元，超市活动买3瓶10元。现在买6瓶比活动前便宜多少钱？', answer: 10, unit: '元', difficulty: 2, hint: '原价6×5=30元，活动价2×10=20元' },
+  { id: 'w69', question: '王阿姨今年35岁，小王今年8岁。十年后王阿姨比小王大几岁？', answer: 27, unit: '岁', difficulty: 1, hint: '年龄差不变：35-8=27' },
+  { id: 'w70', question: '幼儿园有51个苹果，分给17个小朋友。每个小朋友分到几个苹果？', answer: 3, unit: '个', difficulty: 1 },
+  { id: 'w71', question: '小林看故事书，每天看8页已经看了4天，还有10页没看。这本书一共多少页？', answer: 42, unit: '页', difficulty: 1, hint: '8×4+10=32+10=42' },
+  { id: 'w72', question: '小李今年12岁，小王今年14岁，小王比小红小5岁。小红比小李大几岁？', answer: 7, unit: '岁', difficulty: 2, hint: '小红19岁，19-12=7' },
+  { id: 'w73', question: '王大伯卖了5只鸡和2只鹅共500元。鹅100元一只。鸡多少钱一只？', answer: 60, unit: '元', difficulty: 2, hint: '(500-2×100)÷5=60' },
+  { id: 'w74', question: '一班有21名男生和15名女生，每4人一组去博物馆。一共要分成多少组？', answer: 9, unit: '组', difficulty: 1, hint: '(21+15)÷4=36÷4=9' },
+  { id: 'w75', question: '王大伯52岁，刘阿姨比王大伯小4岁。小王和小刘都是22岁。刘阿姨比小刘大几岁？', answer: 26, unit: '岁', difficulty: 2, hint: '刘阿姨48岁，48-22=26' },
 ];
 
 // ========== 每日调度 ==========

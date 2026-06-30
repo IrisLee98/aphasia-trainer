@@ -60,14 +60,17 @@ export default function ItemImage({ name, category, size = 200, className = '', 
       const indices = pickTodayImages(name, imageFiles.length, 2);
       // imageFiles already include extensions (e.g. "苹果1.jpg")
       for (const i of indices) {
-        paths.push(`/images/${category}/${imageFiles[i]}`);
+        const encFile = encodeURIComponent(imageFiles[i]);
+        paths.push(`/images/${encodeURIComponent(category)}/${encFile}`);
       }
     }
 
     // Fallback: try simple name-based paths with common extensions
     const exts = ['jpg', 'png', 'jpeg', 'webp'];
+    const encCat = encodeURIComponent(category);
+    const encName = encodeURIComponent(name);
     for (const ext of exts) {
-      paths.push(`/images/${category}/${name}.${ext}`);
+      paths.push(`/images/${encCat}/${encName}.${ext}`);
     }
 
     return paths;

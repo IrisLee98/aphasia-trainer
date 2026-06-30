@@ -52,12 +52,20 @@ export default function ReviewSession() {
     return (
       <div className="animate-fade-in">
         <div className="card max-w-lg mx-auto text-center py-12">
-          <div className="text-7xl mb-6">🌟</div>
-          <h2 className="text-2xl font-bold text-gray-800 mb-2">今日复习已完成！</h2>
-          <p className="text-gray-500 mb-6">目前没有需要复习的项目。做得好！</p>
-          <p className="text-sm text-gray-400">
-            定期复习是根据艾宾浩斯记忆曲线安排的，帮助您更好地巩固记忆。
+          <div className="text-7xl mb-6">📚</div>
+          <h2 className="text-2xl font-bold text-gray-800 mb-2">还没有复习内容</h2>
+          <p className="text-gray-500 mb-4">
+            完成一些训练后，这里会根据艾宾浩斯记忆曲线自动安排复习计划。
           </p>
+          <div className="bg-blue-50 rounded-xl p-4 mb-6 text-left text-sm text-blue-700 space-y-1">
+            <p>📌 <strong>复习机制说明：</strong></p>
+            <p>• 训练中答错的项目：1天后复习</p>
+            <p>• 训练中答对的项目：7天后复习</p>
+            <p>• 连续答对3次 → 间隔逐渐延长（7→14→30→60→120天）</p>
+          </div>
+          <a href="#/training" className="btn-primary inline-block">
+            去训练中心 →
+          </a>
         </div>
       </div>
     );

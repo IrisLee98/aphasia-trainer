@@ -1,6 +1,8 @@
 import { useState, useMemo, useCallback } from 'react';
-import type { Item } from '../../types';
-import { items as allItems, CATEGORY_LABELS, type Category } from '../../data/items';
+import type { Item, Category } from '../../types';
+import { items as allItems, CATEGORY_LABELS } from '../../data/items';
+import { saveRecord, saveSchedule, getScheduleByItem } from '../../utils/storage';
+import { getTodayStr, createSchedule } from '../../utils/spaced-repetition';
 import ItemImage from '../ui/ItemImage';
 import ProgressBar from '../ui/ProgressBar';
 import SpeechButton from '../cues/SpeechButton';
@@ -37,11 +39,24 @@ export default function CategorySort() {
     return opts.sort(() => Math.random() - 0.5);
   }, [currentItem]);
 
-  const handleCategorize = useCallback((category: Category) => {
+  const handleCategorize = useCallback(async (category: Category) => {
     if (!currentItem) return;
     const correct = currentItem.category === category;
     setFeedback({ item: currentItem, correct, picked: category });
     setScore(prev => prev + (correct ? 1 : 0));
+    // Save record + update review schedule
+    const existing = await getScheduleByItem(currentItem.id);
+    const schedule = createSchedule(currentItem.id, correct, existing, 'item');
+    await saveSchedule(schedule);
+    await saveRecord({
+      date: getTodayStr(),
+      mode: 'category-sort',
+      itemId: currentItem.id,
+      correct,
+      responseTime: 0,
+      cuesUsed: 0,
+      pickedCategory: category,
+    });
   }, [currentItem]);
 
   const handleNext = () => {

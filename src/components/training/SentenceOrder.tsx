@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react';
 import type { SentenceOrderItem } from '../../data/sentences';
 import { sentenceOrders } from '../../data/sentences';
+import { saveRecord, saveSchedule, getScheduleByItem } from '../../utils/storage';
+import { getTodayStr, createSchedule } from '../../utils/spaced-repetition';
 import ProgressBar from '../ui/ProgressBar';
 import SpeechButton from '../cues/SpeechButton';
 
@@ -51,7 +53,7 @@ export default function SentenceOrder() {
     setAvailableWords(prev => [...prev, word]);
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!currentItem) return;
     const userSentence = selectedWords.join('');
     const correctSentence = currentItem.correct;
@@ -59,6 +61,20 @@ export default function SentenceOrder() {
     setCorrect(isCorrect);
     setShowFeedback(true);
     if (isCorrect) setScore(s => s + 1);
+    // Save record + schedule
+    const sid = `sent-order:${currentItem.id}`;
+    const existing = await getScheduleByItem(sid);
+    const schedule = createSchedule(sid, isCorrect, existing, 'sentence');
+    await saveSchedule(schedule);
+    await saveRecord({
+      date: getTodayStr(),
+      mode: 'sentence-order',
+      correct: isCorrect,
+      responseTime: 0,
+      cuesUsed: 0,
+      sentenceId: currentItem.id,
+      attempts: 1,
+    });
   };
 
   const handleNext = () => {

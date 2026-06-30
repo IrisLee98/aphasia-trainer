@@ -1,29 +1,7 @@
 // Auto-generated from ABA cognitive card collection
 // 348 items across 12 categories
 
-export type Category =
-  | 'transport'
-  | 'animal'
-  | 'nature'
-  | 'furniture'
-  | 'appliance'
-  | 'fruit'
-  | 'toys'
-  | 'household'
-  | 'vegetable'
-  | 'clothing'
-  | 'bodypart'
-  | 'food';
-
-export interface Item {
-  id: string;
-  name: string;
-  description: string;
-  category: Category;
-  difficulty: 1 | 2 | 3;
-  imageFiles: string[];  // e.g. ["苹果1.jpg", "苹果2.jpg"]
-  cues: { phonemic: string; semantic: string };
-}
+import type { Category, Item } from '../types';
 
 export const items: Item[] = [
   // ===== 交通工具 =====

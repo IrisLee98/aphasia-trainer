@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react';
 import { getDailyMathProblems } from '../../data/math';
 import type { ArithmeticProblem, WordProblem } from '../../data/math';
+import { saveRecord, saveSchedule, getScheduleByItem } from '../../utils/storage';
+import { getTodayStr, createSchedule } from '../../utils/spaced-repetition';
 import ProgressBar from '../ui/ProgressBar';
 import SpeechButton from '../cues/SpeechButton';
 
@@ -23,18 +25,40 @@ export default function MathTraining() {
 
   const progress = phase === 'arithmetic1' ? 0 : phase === 'arithmetic2' ? 33 : phase === 'word' ? 66 : 100;
 
-  const checkAnswer = () => {
+  const checkAnswer = async () => {
     const userAns = Number(inputVal.trim());
     if (isNaN(userAns)) return;
 
     let correctAnswer: number;
-    if (currentArith) correctAnswer = currentArith.answer;
-    else if (currentWord) correctAnswer = currentWord.answer;
-    else return;
+    let problemId: string;
+    let problemType: string;
+    if (currentArith) {
+      correctAnswer = currentArith.answer;
+      problemId = currentArith.id;
+      problemType = 'arithmetic';
+    } else if (currentWord) {
+      correctAnswer = currentWord.answer;
+      problemId = currentWord.id;
+      problemType = 'word';
+    } else return;
 
     const correct = userAns === correctAnswer;
     setFeedback({ correct, answer: correctAnswer });
     if (correct) setScore(s => s + 1);
+    // Save record + schedule
+    const sid = `math:${problemId}`;
+    const existing = await getScheduleByItem(sid);
+    const schedule = createSchedule(sid, correct, existing, 'math');
+    await saveSchedule(schedule);
+    await saveRecord({
+      date: getTodayStr(),
+      mode: 'math',
+      correct,
+      responseTime: 0,
+      cuesUsed: 0,
+      problemId,
+      problemType,
+    });
   };
 
   const handleNext = () => {

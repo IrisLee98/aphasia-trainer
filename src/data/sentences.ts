@@ -434,6 +434,95 @@ export const sentenceExpands: SentenceExpandItem[] = [
   },
 ];
 
+// ========== 朗读段落 ==========
+export interface ReadingPassage {
+  id: string;
+  title: string;
+  author?: string;
+  text: string;
+  difficulty: 1 | 2 | 3;
+}
+
+export const readingPassages: ReadingPassage[] = [
+  {
+    id: 'rp1', title: '荷塘月色（节选）', author: '朱自清',
+    text: '荷塘的四面，远远近近，高高低低都是树，而杨柳最多。这些树将一片荷塘重重围住；只在小路一旁，漏着几段空隙，像是特为月光留下的。树色一例是阴阴的，乍看像一团烟雾；但杨柳的丰姿，便在烟雾里也辨得出。树梢上隐隐约约的是一带远山，只有些大意罢了。',
+    difficulty: 2,
+  },
+  {
+    id: 'rp2', title: '从百草园到三味书屋（节选）', author: '鲁迅',
+    text: '不必说碧绿的菜畦，光滑的石井栏，高大的皂荚树，紫红的桑葚；也不必说鸣蝉在树叶里长吟，肥胖的黄蜂伏在菜花上，轻捷的叫天子忽然从草间直蹿向云霄里去了。单是周围的短短的泥墙根一带，就有无限趣味。油蛉在这里低唱，蟋蟀们在这里弹琴。翻开断砖来，有时会遇见蜈蚣；还有斑蝥，倘若用手指按住它的脊梁，便会"啪"的一声，从后窍喷出一阵烟雾。',
+    difficulty: 2,
+  },
+  {
+    id: 'rp3', title: '呼兰河传（节选）', author: '萧红',
+    text: '据说这花园，从前是一个果园。祖母喜欢养羊，羊把果树给啃了，果树渐渐地都死了。到我有记忆的时候，园子里还有一棵樱桃树、一棵李子树，因为樱桃和李子都不大结果子，所以觉得它们并不存在。小的时候，只觉得园子里边就有一棵大榆树。这榆树在园子的西北角上，来了风，榆树先呼叫，来了雨，榆树先冒烟。太阳一出来，榆树的叶子就发光了，它们闪烁得和沙滩上的蚌壳一样。',
+    difficulty: 2,
+  },
+  {
+    id: 'rp4', title: '昆明的雨（节选）', author: '汪曾祺',
+    text: '昆明菌子极多。雨季逛菜市场，随时可以看到各种菌子。最多，也最便宜的是牛肝菌。牛肝菌下来的时候，家家饭馆卖炒牛肝菌，连西南联大食堂的桌子上都可以有一碗。牛肝菌色如牛肝，滑，嫩，鲜，香，很好吃。炒牛肝菌须多放蒜，否则容易使人晕倒。青头菌比牛肝菌略贵。这种菌子炒熟了也还是浅绿色的，格调比牛肝菌高。',
+    difficulty: 2,
+  },
+  {
+    id: 'rp5', title: '背影（节选）', author: '朱自清',
+    text: '我看见他戴着黑布小帽，穿着黑布大马褂，深青布棉袍，蹒跚地走到铁道边，慢慢探身下去，尚不大难。可是他穿过铁道，要爬上那边月台，就不容易了。他用两手攀着上面，两脚再向上缩；他肥胖的身子向左微倾，显出努力的样子。这时我看见他的背影，我的泪很快地流下来了。我赶紧拭干了泪，怕他看见，也怕别人看见。',
+    difficulty: 3,
+  },
+];
+
+// ========== 诗词抄写 ==========
+export interface Poem {
+  id: string;
+  title: string;
+  author: string;
+  lines: string[];
+  difficulty: 1 | 2 | 3;
+}
+
+export const poems: Poem[] = [
+  {
+    id: 'po1', title: '山村咏怀', author: '邵雍',
+    lines: ['一去二三里，', '烟村四五家。', '亭台六七座，', '八九十枝花。'],
+    difficulty: 1,
+  },
+  {
+    id: 'po2', title: '江南', author: '汉乐府',
+    lines: ['江南可采莲，', '莲叶何田田，', '鱼戏莲叶间。'],
+    difficulty: 1,
+  },
+  {
+    id: 'po3', title: '元日', author: '王安石',
+    lines: ['爆竹声中一岁除，', '春风送暖入屠苏。', '千门万户曈曈日，', '总把新桃换旧符。'],
+    difficulty: 1,
+  },
+  {
+    id: 'po4', title: '春夜喜雨', author: '杜甫',
+    lines: ['好雨知时节，', '当春乃发生。', '随风潜入夜，', '润物细无声。'],
+    difficulty: 1,
+  },
+  {
+    id: 'po5', title: '绝句', author: '杜甫',
+    lines: ['迟日江山丽，', '春风花草香。', '泥融飞燕子，', '沙暖睡鸳鸯。'],
+    difficulty: 1,
+  },
+  {
+    id: 'po6', title: '相思', author: '王维',
+    lines: ['红豆生南国，', '春来发几枝。', '愿君多采撷，', '此物最相思。'],
+    difficulty: 1,
+  },
+  {
+    id: 'po7', title: '赋得古原草送别', author: '白居易',
+    lines: ['离离原上草，', '一岁一枯荣。', '野火烧不尽，', '春风吹又生。'],
+    difficulty: 2,
+  },
+  {
+    id: 'po8', title: '观刈麦（节选）', author: '白居易',
+    lines: ['田家少闲月，', '五月人倍忙。', '夜来南风起，', '小麦覆陇黄。', '妇姑荷箪食，', '童稚携壶浆。'],
+    difficulty: 2,
+  },
+];
+
 // ========== 工具函数 ==========
 export function getSentenceOrdersByDifficulty(level: number): SentenceOrderItem[] {
   return sentenceOrders.filter(s => s.difficulty === level);

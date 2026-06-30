@@ -18,6 +18,20 @@ class AphasiaDB extends Dexie {
       trainingSessions: '++id, date, mode',
       userSettings: 'key',
     });
+    this.version(2).stores({
+      trainingRecords: '++id, itemId, date, mode, correct, sceneId, dialogId, sentenceId, problemId',
+      reviewSchedules: 'itemId, contentType, nextReviewDate, status',
+      trainingSessions: '++id, date, mode',
+      userSettings: 'key',
+    }).upgrade(async tx => {
+      // Add contentType to existing reviewSchedules
+      const schedules = await tx.table('reviewSchedules').toArray();
+      for (const s of schedules) {
+        if (!s.contentType) {
+          await tx.table('reviewSchedules').update(s.itemId, { contentType: 'item' });
+        }
+      }
+    });
   }
 }
 
@@ -104,6 +118,12 @@ export async function getSessionsByDateRange(
 // ========== Settings ==========
 
 export const DEFAULT_SETTINGS: UserSettings = {
+  nickname: '',
+  ageGroup: 'adult',
+  difficultyLevel: 'all',
+  trainingGoals: ['命名'],
+  dailyTarget: 20,
+  showPinyin: false,
   ttsEnabled: true,
   ttsRate: 0.9,
   autoAdvance: true,

@@ -26,13 +26,15 @@ export function daysBetween(d1: string, d2: string): number {
 export function createSchedule(
   itemId: string,
   correct: boolean,
-  existing?: ReviewSchedule
+  existing?: ReviewSchedule,
+  contentType: ReviewSchedule['contentType'] = 'item',
 ): ReviewSchedule {
   if (!existing) {
     // First time learning this item
     if (correct) {
       return {
         itemId,
+        contentType,
         nextReviewDate: addDays(getTodayStr(), CORRECT_INTERVALS[0]),
         interval: CORRECT_INTERVALS[0],
         consecutiveCorrect: 1,
@@ -43,6 +45,7 @@ export function createSchedule(
     } else {
       return {
         itemId,
+        contentType,
         nextReviewDate: addDays(getTodayStr(), WRONG_INTERVALS[0]),
         interval: WRONG_INTERVALS[0],
         consecutiveCorrect: 0,
